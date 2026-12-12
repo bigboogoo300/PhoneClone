@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/bg"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/ink"
+        app:titleTextColor="@color/ink" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="28dp">
+
+            <include layout="@layout/view_banner" />
+
+            <!-- no Wi-Fi -->
+            <LinearLayout
+                android:id="@+id/noNetworkGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="56dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/noNetworkIcon"
+                    style="@style/IconBubble"
+                    android:layout_width="104dp"
+                    android:layout_height="104dp"
+                    android:padding="28dp"
+                    android:backgroundTint="@color/brand_soft"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_wifi"
+                    app:tint="@color/brand" />
+
+                <TextView
+                    android:id="@+id/noNetworkTitle"
+                    style="@style/Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:text="ยังไม่ได้เชื่อมต่อ Wi‑Fi" />
+
+                <TextView
+                    android:id="@+id/noNetworkText"
+                    style="@style/Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="ต่อ Wi‑Fi หรือเปิดฮอตสปอตของเครื่องนี้\nแล้วกดลองใหม่" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/retryButton"
+                    style="@style/BigButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:text="ลองใหม่" />
+            </LinearLayout>
+
+            <!-- waiting for the old phone -->
+            <LinearLayout
+                android:id="@+id/waitingGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:padding="22dp">
+
+                        <TextView
+                            style="@style/Title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="สแกนด้วยเครื่องเก่า" />
+
+                        <TextView
+                            style="@style/Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:gravity="center"
+                            android:text="ที่เครื่องเก่า เปิดแอปนี้ → กด &quot;เครื่องเก่า&quot;\n→ แล้วสแกน QR code นี้" />
+
+                        <ImageView
+                            android:id="@+id/qrImage"
+                            android:layout_width="236dp"
+                            android:layout_height="236dp"
+                            android:layout_marginTop="18dp"
+                            android:background="@drawable/bg_qr"
+                            android:contentDescription="QR code"
+                            android:padding="14dp" />
+
+                        <TextView
+                            style="@style/Section"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:text="สแกนไม่ได้? พิมพ์รหัสนี้แทน" />
+
+                        <TextView
+                            android:id="@+id/codeText"
+                            android:layout_width="match_parent"
+                            android:layout_height="54dp"
+                            android:autoSizeMaxTextSize="20sp"
+                            android:autoSizeMinTextSize="12sp"
+                            android:autoSizeTextType="uniform"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/bg_pill"
+                            android:backgroundTint="@color/brand_soft"
+                            android:fontFamily="monospace"
+                            android:paddingHorizontal="18dp"
+                            android:paddingVertical="10dp"
+                            android:textColor="@color/brand_dark"
+                            android:textIsSelectable="true"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:indeterminate="true"
+                        app:indicatorColor="@color/brand"
+                        app:indicatorSize="20dp"
+                        app:trackThickness="3dp" />
+
+                    <TextView
+                        android:id="@+id/waitText"
+                        style="@style/Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:text="รอเครื่องเก่าเชื่อมต่อ…" />
+                </LinearLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    app:cardBackgroundColor="@color/brand_soft"
+                    app:cardElevation="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_wifi"
+                                app:tint="@color/brand" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:text="ทั้งสองเครื่องต้องต่อ Wi‑Fi เดียวกัน หรือต่อฮอตสปอตของอีกเครื่อง"
+                                android:textColor="@color/brand_dark"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_lock"
+                                app:tint="@color/brand" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:text="รหัสนี้สร้างใหม่ทุกครั้ง ใช้ได้เฉพาะเครื่องที่สแกนเท่านั้น"
+                                android:textColor="@color/brand_dark"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <include layout="@layout/view_progress" />
+
+            <include layout="@layout/view_done" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
